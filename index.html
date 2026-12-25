@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MY STUDY NOTEBOOK</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" data-view="home"><span class="brand-mark">A</span><span>MY STUDY NOTEBOOK</span></a>
+      <button class="primary-btn full" id="newNoteBtn">＋ New note</button>
+      <nav class="nav">
+        <button class="nav-link active" data-view="home">⌂ <span>Home</span></button>
+        <button class="nav-link" data-view="subjects">▤ <span>Subjects</span></button>
+        <button class="nav-link" data-view="all-notes">▧ <span>All notes</span></button>
+      </nav>
+      <div class="side-heading">YOUR LIBRARY</div>
+      <div id="sidebarSubjects" class="sidebar-subjects"></div>
+      <div class="sidebar-bottom"><span class="status-dot"></span> Saved on this device<br><span class="developer-credit">Developed by Avinash Swarnkar</span></div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="mobile-brand">MY STUDY NOTEBOOK</div>
+        <label class="search"><span>⌕</span><input id="searchInput" type="search" placeholder="Search notes and subjects..."></label>
+        <button class="icon-btn" id="themeBtn" title="Toggle theme">◐</button>
+      </header>
+
+      <section id="homeView" class="view">
+        <div class="welcome">
+          <div><p class="eyebrow">YOUR PERSONAL STUDY SPACE</p><h1>Keep your learning organized.</h1><p class="muted">Save useful explanations, diagrams and ideas in one place.</p>
+          <button class="primary-btn" id="welcomeNewNote">＋ Create a note</button></div>
+          <div class="welcome-art">✎</div>
+        </div>
+        <div class="section-heading"><div><h2>Your subjects</h2><p class="muted">Choose a subject to view its units and notes.</p></div><button class="text-btn" id="addSubjectBtn">＋ Add subject</button></div>
+        <div id="subjectCards" class="subject-grid"></div>
+        <div class="section-heading recent-heading"><div><h2>Recent notes</h2><p class="muted">Your latest saved study material.</p></div><button class="text-btn" data-view="all-notes">View all</button></div>
+        <div id="recentNotes" class="note-list"></div>
+      </section>
+
+      <section id="subjectsView" class="view hidden">
+        <div class="page-heading"><div><p class="eyebrow">LIBRARY</p><h1>Subjects</h1><p class="muted">Organize your notes by subject and unit.</p></div><button class="primary-btn" id="addSubjectBtn2">＋ Add subject</button></div>
+        <div id="allSubjectCards" class="subject-grid"></div>
+      </section>
+
+      <section id="all-notesView" class="view hidden">
+        <div class="page-heading"><div><p class="eyebrow">YOUR LIBRARY</p><h1>All notes</h1><p class="muted">Every note you've saved.</p></div><button class="primary-btn" id="allNewNote">＋ New note</button></div>
+        <div id="allNotesList" class="note-list"></div>
+      </section>
+
+      <section id="detailView" class="view hidden">
+        <button class="back-btn" id="backToSubjects">← Subjects</button>
+        <div class="page-heading"><div><p class="eyebrow">SUBJECT</p><h1 id="detailTitle">Subject</h1><p class="muted" id="detailMeta"></p></div><button class="primary-btn" id="addUnitBtn">＋ Add unit</button></div>
+        <div id="unitList" class="unit-list"></div>
+      </section>
+
+      <section id="unitView" class="view hidden">
+        <button class="back-btn" id="backToSubject">← Subject</button>
+        <div class="page-heading"><div><p class="eyebrow" id="unitSubjectName">SUBJECT</p><h1 id="unitTitle">Unit</h1><p class="muted">Notes saved in this unit.</p></div><button class="primary-btn" id="addUnitNoteBtn">＋ New note</button></div>
+        <div id="unitNotes" class="note-list"></div>
+      </section>
+
+      <section id="editorView" class="view hidden">
+        <button class="back-btn" id="cancelEditor">← Back</button>
+        <div class="editor-heading"><div><p class="eyebrow">YOUR DOCUMENT</p><h1 id="editorHeading">Create a note</h1><p class="muted editor-subtitle">Write, paste, edit and keep your study material together.</p></div><div class="editor-actions"><button class="secondary-btn" id="deleteNoteBtn" hidden>Delete</button><button class="secondary-btn" id="printNoteBtn">Print / PDF</button><button class="primary-btn" id="saveNoteBtn">Save note</button></div></div>
+        <div class="editor-card document-card">
+          <input id="noteTitle" class="title-input" placeholder="Untitled document" maxlength="120">
+          <div class="editor-meta">
+            <select id="noteSubject"><option value="">Choose subject</option></select>
+            <select id="noteUnit" disabled><option value="">Choose unit</option></select>
+          </div>
+          <div class="document-toolbar" aria-label="Document formatting tools">
+            <select id="formatBlock" aria-label="Text style"><option value="P">Normal text</option><option value="H1">Heading 1</option><option value="H2">Heading 2</option><option value="H3">Heading 3</option><option value="BLOCKQUOTE">Quote</option><option value="PRE">Code block</option></select>
+            <select id="fontSizeSelect" aria-label="Text size" title="Text size"><option value="12">12 px</option><option value="13">13 px</option><option value="14" selected>14 px</option><option value="15">15 px</option><option value="16">16 px</option><option value="18">18 px</option><option value="20">20 px</option><option value="24">24 px</option><option value="28">28 px</option></select>
+            <button type="button" id="selectNoteTextBtn" title="Select all note text">Select all</button>
+            <button type="button" data-command="bold" title="Bold"><b>B</b></button><button type="button" data-command="italic" title="Italic"><i>I</i></button><button type="button" data-command="underline" title="Underline"><u>U</u></button>
+            <span class="toolbar-divider"></span><button type="button" data-command="insertUnorderedList">• Bullets</button><button type="button" data-command="insertOrderedList">1. Numbering</button>
+            <span class="toolbar-divider"></span><button type="button" id="insertImageBtn">＋ Image</button><button type="button" id="insertImageUrlBtn">Image URL</button><button type="button" id="convertImageLinksBtn">Convert image links</button>
+          </div>
+          <div class="document-page"><div id="noteContent" class="rich-editor" contenteditable="true" spellcheck="true" data-placeholder="Start writing your notes here…
+
+Paste a ChatGPT answer with Ctrl + V. If the copied answer contains image links, the editor will try to load them as images automatically."></div></div>
+          <div class="separator-action-wrap"><button type="button" id="insertSeparatorBtn" class="secondary-btn" hidden>＋ Insert separator line</button></div>
+          <input type="file" id="imageInput" accept="image/*" hidden>
+          <div class="editor-status"><span><span class="status-dot"></span> Stored locally in this browser</span><span>Tip: Ctrl + V to paste · Ctrl + S to save</span></div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
